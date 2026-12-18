@@ -91,7 +91,7 @@
     font-size: 14.5px;
 }
 .note-card .lv4 li { margin: 5px 0; }
-  <style>
+
 /* ===== 我的学习笔记 · 公共样式 ===== */
 :root {
   --bg: #f6f5f0;
@@ -385,44 +385,44 @@ hr {
             <details class="sub">
                 <summary>1. 基期量</summary>
                 <ol class="lv4">
-                    <li>定义：过去时期的量，计算增长的基础</li>
+                    <li>定义：过去时期的量，计算增长对比的基准</li>
                     <li>公式：<code>基期量 = 现期量 ÷ (1 + 增长率)</code></li>
-                    <li>速算：分母截两位或三位直除，选项近就截三位</li>
-                    <li>考法：已知现期和增长率求基期</li>
-                    <li>易错：增长率为负时，分母是 1−|r|</li>
+                    <li>速算：增长率较小（＜5%）可用化除为乘近似</li>
+                    <li>考法：给出现期和增长率求基期；间隔基期</li>
+                    <li>易错：增长率为负数时，分母是 <code>1+r</code>，r 带负号</li>
                 </ol>
             </details>
 
             <details class="sub">
                 <summary>2. 现期量</summary>
                 <ol class="lv4">
-                    <li>定义：当前（报告期）的数值</li>
+                    <li>定义：当前统计时间对应的量</li>
                     <li>公式：<code>现期量 = 基期量 × (1 + 增长率)</code></li>
-                    <li>速算：先算 1+r 再一次性相乘</li>
-                    <li>考法：求预测值、求两年后累计值</li>
-                    <li>易错：连续增长要相乘 (1+r1)(1+r2)，不能相加</li>
+                    <li>速算：先算 <code>1+r</code> 再相乘</li>
+                    <li>考法：预测未来值、求下一年数据</li>
+                    <li>易错：连续多年增长要逐年乘，不是简单相加增长率</li>
                 </ol>
             </details>
 
             <details class="sub">
                 <summary>3. 增长率</summary>
                 <ol class="lv4">
-                    <li>定义：增长量与基期量之比</li>
+                    <li>定义：增长量相对于基期的变化幅度</li>
                     <li>公式：<code>增长率 = (现期 − 基期) ÷ 基期</code></li>
-                    <li>速算：倍数接近 1 时用 增长量 ÷ 基期 近似</li>
-                    <li>考法：求增速、比较增速、求平均增速</li>
-                    <li>易错：增长率 ≠ 增长量；% 与百分点别混</li>
+                    <li>速算：选项差距大直接估算，差距小精算</li>
+                    <li>考法：求增速、比较增速、间隔增长率</li>
+                    <li>易错：区分增长率、百分点；% 和百分点不能混为一谈</li>
                 </ol>
             </details>
 
             <details class="sub">
                 <summary>4. 增长量</summary>
                 <ol class="lv4">
-                    <li>定义：现期比基期增减的绝对量</li>
-                    <li>公式：<code>增长量 = 现期 − 基期 = 基期 × r</code></li>
-                    <li>速算：百化分 <code>增长量 = 现期 ÷ (1+r) × r</code></li>
-                    <li>考法：求增长量、比较增长量大小</li>
-                    <li>易错：r 为负时是「减少量」</li>
+                    <li>定义：现期与基期的绝对差值</li>
+                    <li>公式：<code>增长量 = 现期 − 基期</code></li>
+                    <li>速算：百化分，<code>增长量 ≈ 现期 ÷ (n+1)</code></li>
+                    <li>考法：求增长量、增长量大小比较</li>
+                    <li>易错：增长率为负时是减少量</li>
                 </ol>
             </details>
 
@@ -435,9 +435,9 @@ hr {
             <details class="sub">
                 <summary>1. 截位直除法</summary>
                 <ol class="lv4">
-                    <li>选项差距大：分母截两位</li>
-                    <li>选项差距小：分母截三位</li>
-                    <li>先比首位，再看第二位，够用就停</li>
+                    <li>选项差距大：分母保留两位</li>
+                    <li>选项差距小：分母保留三位</li>
+                    <li>先看首位、第二位，匹配选项即可停止</li>
                 </ol>
             </details>
             <details class="sub">
@@ -445,14 +445,14 @@ hr {
                 <ol class="lv4">
                     <li>1/6≈16.7%、1/7≈14.3%、1/8=12.5%</li>
                     <li>1/9≈11.1%、1/11≈9.1%、1/12≈8.3%</li>
-                    <li>算增长量最快，务必背熟</li>
+                    <li>增长量计算首选，一定要熟记</li>
                 </ol>
             </details>
             <details class="sub">
                 <summary>3. 分数比较</summary>
                 <ol class="lv4">
-                    <li>分子大分母小 → 直接大</li>
-                    <li>同向变化 → 看倍数或交叉相乘</li>
+                    <li>分子大分母小 → 分数更大</li>
+                    <li>同大同小：横向看倍数，或者直除看首位</li>
                 </ol>
             </details>
         </div>
@@ -462,23 +462,23 @@ hr {
         <summary>三、高频题型</summary>
         <div class="body">
             <details class="sub">
-                <summary>1. 求增长率 / 求基期</summary>
+                <summary>1. 求增长率 / 基期</summary>
                 <ol class="lv4">
-                    <li>套公式，除法优先</li>
-                    <li>选项近截三位，选项远截两位</li>
+                    <li>优先列式，判断是否可以估算</li>
+                    <li>选项接近时不要估算，保留三位精算</li>
                 </ol>
             </details>
             <details class="sub">
                 <summary>2. 比重变化</summary>
                 <ol class="lv4">
-                    <li>部分增速 &gt; 整体增速 → 比重上升</li>
-                    <li>变化值单位是「百分点」</li>
+                    <li>部分增速 ＞ 整体增速 → 比重上升</li>
+                    <li>比重变化量公式不要和平均数增长率搞混</li>
                 </ol>
             </details>
             <details class="sub">
                 <summary>3. 平均数增长率</summary>
                 <ol class="lv4">
-                    <li><code>(总量增速 − 份数增速) ÷ (1 + 份数增速)</code></li>
+                    <li><code>r = (a − b) ÷ (1 + b)</code></li>
                 </ol>
             </details>
         </div>
@@ -488,15 +488,17 @@ hr {
         <summary>四、易错坑点</summary>
         <div class="body">
             <ul class="lv4">
-                <li>时间：同比 / 环比、累计 / 单月</li>
-                <li>单位：% 与百分点、万与亿</li>
-                <li>范围：全国 / 某省 / 其中 / 不含</li>
-                <li>概念：增长率 ≠ 增长量，比重 ≠ 倍数</li>
+                <li>时间：同比 / 环比、累计值、时间区间陷阱</li>
+                <li>单位：% 与百分点、万 / 亿、吨 / 公斤</li>
+                <li>范围：整体、部分、其中、占比等限定词</li>
+                <li>概念：增长率 ≠ 增长量；比重 ≠ 平均数</li>
             </ul>
         </div>
     </details>
-</div>
+  </div>
 
+  <div class="card">
+    <h2>行测其他模块</h2>
     <h3>判断推理</h3>
     <ul>
       <li>图形推理先看元素组成：相同看位置、相似看叠加、不同看数量与属性；</li>
@@ -570,7 +572,7 @@ hr {
 <script>
 document.querySelectorAll('.mini-toc a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function () {
-        var el = document.querySelector(a.getAttribute('href'));
+        var el = document.querySelector(this.getAttribute('href'));
         if (!el) return;
         if (el.tagName === 'DETAILS') el.open = true;
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -581,10 +583,10 @@ var allBtn = document.getElementById('toggleAll');
 if (allBtn) {
     allBtn.addEventListener('click', function () {
         var opened = this.dataset.on === '1';
-        document.querySelectorAll('.note-card details').forEach(function (d) {
+        document.querySelectorAll('.note-card details.sec').forEach(function (d) {
             d.open = !opened;
         });
-        this.dataset.on = opened ? '0' : '1';
+        this.dataset.on = (!opened).toString();
         this.textContent = opened ? '展开全部' : '收起全部';
     });
 }
