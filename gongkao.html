@@ -436,14 +436,48 @@ hr {
                 </ol>
             </details>
 
-            <details class="sub">
+                       <details class="sub">
                 <summary>4. 增长量</summary>
                 <ol class="lv4">
-                    <li>定义：现期与基期的绝对差值</li>
-                    <li>公式：<code>增长量 = 现期 − 基期</code></li>
-                    <li>速算：百化分，<code>增长量 ≈ 现期 ÷ (n+1)</code></li>
-                    <li>考法：求增长量、增长量大小比较</li>
-                    <li>易错：增长率为负时是减少量</li>
+                    <li><strong>基础公式</strong>
+                        <ul>
+                            <li><code>增长量 = 现期 − 基期</code></li>
+                            <li><code>增长量 = 基期 × 增长率</code></li>
+                            <li><code>增长量 = 现期 ÷ (1 + 增长率) × 增长率</code></li>
+                        </ul>
+                    </li>
+
+                    <li><strong>年均增量</strong>
+                        <ul>
+                            <li><code>年均增量 = (现期 − 基期) ÷ 年份差</code></li>
+                            <li>年份差 = 末期年份 − 基期年份（如 2015→2020 是 5 年）</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>增长量倍数</strong>
+                        <ul>
+                            <li><code>Aa/(1+a) ÷ Bb/(1+b) = Aa/Bb × (1+b)/(1+a)</code></li>
+                            <li>先写成「现期比 × 增速比」，再用拉平 r：<code>(a − b)/(1 + a)</code>（假设 a &gt; b）</li>
+                            <li>调整原则：谁的增速小，就补一个「1 + 小的增速」</li>
+                            <li>只判断倍数 ＞1 还是 ＜1，不必精算</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>增长量比较（必考）</strong>
+                        <ul>
+                            <li>柱状图看高度差，折线图看斜率</li>
+                            <li>大大则大：现期大、增长率大 → 增长量大</li>
+                            <li>一大一小看倍数：现期倍数与增长率倍数，谁大听谁</li>
+                        </ul>
+                    </li>
+
+                    <li><strong>增长贡献率与拉动增长率</strong>
+                        <ul>
+                            <li><code>拉动增长率 = 部分增量 ÷ 总体基期</code></li>
+                            <li><code>增长贡献率 = 部分增量 ÷ 总体增量</code></li>
+                            <li>各部分拉动增长率相加 = 总体增长率；贡献率相加 = 100%</li>
+                        </ul>
+                    </li>
                 </ol>
             </details>
 
