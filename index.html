@@ -3,123 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的学习笔记</title>
+    <title>学习笔记 | 首页</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * {margin:0;padding:0;box-sizing:border-box;}
         body {
             font-family: "Microsoft Yahei", sans-serif;
-            background-color: #f6f8fa;
-            color: #24292f;
-            line-height: 1.7;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        header {
-            border-bottom: 1px solid #d1d9e0;
-            padding-bottom: 16px;
-            margin-bottom: 20px;
-        }
-        h1 {
-            font-size: 28px;
-        }
-        .toc {
-            background: #fff;
-            padding: 16px 20px;
-            border-radius: 8px;
-            margin-bottom: 24px;
-            box-shadow: 0 1px 3px #00000010;
-        }
-        .toc h3 {
-            margin-bottom: 10px;
-        }
-        .toc ul {
-            padding-left: 20px;
-        }
-        .toc a {
-            color: #0969da;
-            text-decoration: none;
-        }
-        .toc a:hover {
-            text-decoration: underline;
-        }
-        .note-card {
-            background: #fff;
-            padding: 24px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            box-shadow: 0 1px 3px #00000010;
-        }
-        h2 {
-            font-size: 22px;
-            margin-bottom: 12px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid #eee;
-        }
-        p {
-            margin-bottom: 12px;
-        }
-        pre {
             background: #f6f8fa;
-            padding: 12px;
-            border-radius: 6px;
-            overflow-x: auto;
-            margin: 12px 0;
+            color: #24292f;
+            line-height:1.7;
         }
-        code {
-            font-family: Consolas, monospace;
+        nav {
+            background:#fff;
+            border-bottom:1px solid #ddd;
+            padding:14px 20px;
+            text-align:center;
         }
-        footer {
-            text-align: center;
-            margin-top: 30px;
-            color: #656d76;
-            font-size: 14px;
+        nav a {
+            margin:0 12px;
+            text-decoration:none;
+            color:#0969da;
+            font-weight:500;
         }
+        nav a.active {border-bottom:3px solid #0969da;}
+        .container {
+            max-width:900px;
+            margin:30px auto;
+            padding:0 20px;
+        }
+        h1 {text-align:center;margin-bottom:30px;}
+        .grid {
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap:18px;
+        }
+        .card {
+            background:#fff;
+            padding:24px;
+            border-radius:10px;
+            box-shadow:0 1px 3px #00000012;
+            text-align:center;
+        }
+        .card a {
+            display:block;
+            text-decoration:none;
+            color:#222;
+            font-size:18px;
+            font-weight:bold;
+        }
+        .gongkao {border-top:4px solid #2563eb;}
+        .kaoyan {border-top:4px solid #16a34a;}
+        .economy {border-top:4px solid #f59e0b;}
+        .skill {border-top:4px solid #dc2626;}
     </style>
 </head>
 <body>
+    <nav>
+        <a href="index.html" class="active">首页</a>
+        <a href="gongkao.html">考公</a>
+        <a href="kaoyan.html">考研</a>
+        <a href="economy.html">经济</a>
+        <a href="skill.html">专业技能</a>
+    </nav>
     <div class="container">
-        <header>
-            <h1>📖 我的学习笔记</h1>
-            <p>存放公考、考研、技术等笔记 | 托管于 GitHub Pages</p>
-        </header>
-
-        <div class="toc">
-            <h3>📋 目录</h3>
-            <ul>
-                <li><a href="#math">行测数量笔记</a></li>
-                <li><a href="#supply">供应链 PMC 笔记</a></li>
-                <li><a href="#web">网页学习笔记</a></li>
-            </ul>
+        <h1>📖 我的学习笔记</h1>
+        <div class="grid">
+            <div class="card gongkao">
+                <a href="gongkao.html">📝 考公笔记</a>
+            </div>
+            <div class="card kaoyan">
+                <a href="kaoyan.html">🎓 考研笔记</a>
+            </div>
+            <div class="card economy">
+                <a href="economy.html">📊 经济笔记</a>
+            </div>
+            <div class="card skill">
+                <a href="skill.html">⚙️ 专业技能</a>
+            </div>
         </div>
-
-        <div class="note-card" id="math">
-            <h2>行测数量笔记</h2>
-            <p>排列组合：捆绑法、插空法，相邻与不相邻问题</p>
-            <pre><code>捆绑法：相邻元素先打包，打包后当作一个整体再排列
-插空法：先排无限制元素，空隙插入不相邻元素
-</code></pre>
-        </div>
-
-        <div class="note-card" id="supply">
-            <h2>供应链 PMC 笔记</h2>
-            <p>PMC：生产计划与物料控制，协调订单、产能、物料齐套</p>
-        </div>
-
-        <div class="note-card" id="web">
-            <h2>网页学习笔记</h2>
-            <p>静态页面直接丢 GitHub，开启 Pages 就能在线访问。</p>
-        </div>
-
-        <footer>
-            笔记更新时间：2026-12-18
-        </footer>
     </div>
 </body>
 </html>
