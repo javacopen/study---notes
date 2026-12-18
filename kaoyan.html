@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考研笔记 · 我的学习笔记</title>
+<style>
+/* ===== 我的学习笔记 · 公共样式 ===== */
+:root {
+  --bg: #f6f5f0;
+  --surface: #ffffff;
+  --text: #20241f;
+  --muted: #6b7280;
+  --border: #e4e1d8;
+  --code-bg: #f3f2ed;
+  --accent: #2f6f5e;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); }
+
+/* ===== 顶部导航 ===== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(246, 245, 240, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.brand {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  color: var(--text);
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  gap: 18px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+/* ===== 页面容器 ===== */
+.wrap {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 34px 20px 70px;
+}
+
+.hero h1 {
+  font-size: 29px;
+  margin: 0 0 8px;
+  letter-spacing: 0.3px;
+}
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ===== 首页分类卡片 ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+.cat {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 22px 22px 20px 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.cat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--c, #2f6f5e);
+}
+.cat:hover {
+  transform: translateY(-3px);
+  border-color: #d9d5c8;
+  box-shadow: 0 12px 26px rgba(32, 36, 31, 0.08);
+}
+.cat .ico { font-size: 23px; line-height: 1; }
+.cat h2 {
+  font-size: 18px;
+  margin: 10px 0 6px;
+}
+.cat p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.cat .count {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--c, #2f6f5e);
+  font-weight: 600;
+}
+
+/* ===== 内容卡片 ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 26px 24px;
+  margin-top: 18px;
+}
+.card > h2 {
+  font-size: 20px;
+  margin: 0 0 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.card h3 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+  color: var(--text);
+}
+.card h3:first-of-type { margin-top: 16px; }
+.card p { margin: 8px 0; }
+.card .meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+ul, ol { padding-left: 22px; margin: 8px 0; }
+li { margin: 4px 0; }
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 12px 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+code { font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace; }
+p code, li code, td code {
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 13px;
+}
+
+blockquote {
+  margin: 12px 0;
+  padding: 10px 16px;
+  border-left: 3px solid var(--accent);
+  background: #f1f6f3;
+  border-radius: 0 8px 8px 0;
+  color: #37414a;
+  font-size: 14.5px;
+}
+blockquote p { margin: 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 14.5px;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+}
+th { background: var(--code-bg); font-weight: 600; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 26px 0;
+}
+
+/* ===== 页脚 ===== */
+.footer {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 24px 20px 46px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13.5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.footer a { color: var(--muted); text-decoration: none; }
+.footer a:hover { color: var(--accent); }
+
+/* ===== 移动端 ===== */
+@media (max-width: 640px) {
+  .nav-inner { height: auto; padding: 12px 16px; gap: 10px; }
+  .nav-links { width: 100%; margin-left: 0; gap: 14px; overflow-x: auto; }
+  .wrap { padding: 24px 16px 56px; }
+  .hero h1 { font-size: 24px; }
+  .card { padding: 20px 18px; }
+  .grid { grid-template-columns: 1fr; }
+}
+
+</style>
+<style>
+  body { --accent: #6b4ea8; }
+  blockquote { background: #f5f1fb; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">📖 我的学习笔记</a>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="gongkao.html">考公</a>
+      <a href="kaoyan.html" class="active">考研</a>
+      <a href="economy.html">经济</a>
+      <a href="skill.html">专业技能</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>🎓 考研笔记</h1>
+    <p>政治 · 英语 · 数学 · 测绘专业课。记录知识点、题型套路和错题原因。</p>
+  </div>
+
+  <div class="card">
+    <h2>政治</h2>
+    <p class="meta">节奏：马原早开始，史纲毛中特靠框架，时政冲刺期集中背。</p>
+    <ul>
+      <li>马原：唯物论、辩证法、认识论、唯物史观四大块，重点练哲学原理对应的材料分析；</li>
+      <li>史纲：按时间轴串事件，记「事件 + 意义 + 教训」；</li>
+      <li>毛中特：按会议、理论、政策的逻辑建框架；</li>
+      <li>选择题错题按「概念混淆 / 偷换主体 / 时间错位」归类，比抄题更有效。</li>
+    </ul>
+    <blockquote><p>大题的通用结构：原理 + 材料对应 + 方法论意义，三段式写满。</p></blockquote>
+  </div>
+
+  <div class="card">
+    <h2>英语</h2>
+    <h3>单词</h3>
+    <p>每天固定量 + 滚动复习，优先背真题高频词，重点记熟词僻义。</p>
+    <h3>阅读</h3>
+    <pre><code>做题流程：读题干定位 → 找原文对应句 → 比对选项差异
+常见干扰项：偷换概念、范围扩大、绝对化表述、原文未提</code></pre>
+    <h3>作文</h3>
+    <ul>
+      <li>小作文：背 10 类书信模板（建议、申请、道歉、邀请等）；</li>
+      <li>大作文：准备 3 套通用框架（现象分析、观点对比、图画描述），积累 30 个可替换句型。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>数学</h2>
+    <pre><code>高数主线：极限 → 导数 → 中值定理 → 积分 → 多元微分 → 重积分 → 级数 → 微分方程
+线代主线：行列式 → 矩阵 → 秩 → 线性方程组 → 特征值 → 二次型
+概率主线：随机变量 → 分布 → 数字特征 → 大数定律 → 参数估计</code></pre>
+    <h3>常见题型套路</h3>
+    <ul>
+      <li>极限：等价无穷小 + 洛必达 + 泰勒，先判断类型再选工具；</li>
+      <li>中值定理：看到「存在 ξ 使等式成立」先想罗尔/拉格朗日，构造辅助函数是关键；</li>
+      <li>级数：先判敛散（比值、根值、比较），再求和函数；</li>
+      <li>线代大题：秩与方程组解的结构几乎是必考，抓「秩 = 未知数个数 → 唯一解」这条线。</li>
+    </ul>
+    <blockquote><p>错题本只记「卡在哪一步 + 正确思路的第一句话」，不要整题抄。</p></blockquote>
+  </div>
+
+  <div class="card">
+    <h2>测绘专业课</h2>
+    <p class="meta">按报考院校指定参考书为主线，配合真题划重点。</p>
+    <ul>
+      <li>测量学基础：角度、距离、高程测量原理与误差来源；</li>
+      <li>测量平差：条件平差、间接平差的基本方程与精度评定；</li>
+      <li>大地测量：坐标系统、投影、控制网布设；</li>
+      <li>GNSS / GIS / 遥感：原理 + 应用场景 + 优缺点对比，名词解释高频。</li>
+    </ul>
+    <pre><code>答题模板（简答/论述）：
+定义 → 原理/公式 → 操作步骤或分类 → 优缺点/应用 → 一句结论</code></pre>
+    <blockquote><p>专业课拉分靠「术语准确 + 图表辅助」，能画示意图的题一定画。</p></blockquote>
+  </div>
+</div>
+
+<div class="footer">
+  <span>考研笔记 · 最后更新：2026-12-18</span>
+  <a href="index.html">← 返回首页</a>
+</div>
+
+</body>
+</html>
